@@ -28,6 +28,22 @@ HOST = "127.0.0.1"
 PREFERRED_PORT = 2002
 
 
+_MUTEX_NAME = "PPTMate_SingleInstance"   # 与 installer.iss 的 AppMutex 一致
+
+
+def _acquire_single_instance():
+    """命名互斥锁实现单实例：返回句柄=本进程是首个；返回 None=已有实例在跑；
+    返回 True=环境无 pywin32，不强制单例。安装器也靠这个名字检测程序是否在运行。"""
+    try:
+        import win32event, win32api, winerror
+    except Exception:
+        return True
+    h = win32event.CreateMutex(None, False, _MUTEX_NAME)
+    if win32api.GetLastError() == winerror.ERROR_ALREADY_EXISTS:
+        return None
+    return h
+
+
 def _pick_port(preferred: int = PREFERRED_PORT) -> int:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         if s.connect_ex((HOST, preferred)) != 0:
@@ -70,10 +86,29 @@ def _run_tray(server, url: str) -> None:
 
 
 def main() -> None:
+    # 单实例：已有一个在跑 → 打开它的界面后直接退出，避免后台进程堆积
+    mutex = _acquire_single_instance()
+    if mutex is None:
+        try:
+            from settings import DATA_HOME
+            url = (DATA_HOME / ".running_url").read_text(encoding="utf-8").strip()
+            if url:
+                webbrowser.open(url)
+        except Exception:
+            pass
+        return
+
     port = _pick_port()
     url = f"http://{HOST}:{port}/"
 
     from api import app  # 触发 bootstrap：首启 seed 出模板库
+
+    # 记录本次运行地址，供「再次双击」时直接打开既有界面
+    try:
+        from settings import DATA_HOME
+        (DATA_HOME / ".running_url").write_text(url, encoding="utf-8")
+    except Exception:
+        pass
 
     server = uvicorn.Server(uvicorn.Config(app, host=HOST, port=port, log_level="warning"))
     threading.Thread(target=server.run, daemon=True).start()

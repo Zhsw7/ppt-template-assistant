@@ -26,6 +26,10 @@ UninstallDisplayIcon={app}\{#MyAppExe}
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
+; 安装/卸载时若旧版仍在运行：靠互斥锁检测 + Restart Manager 强制关闭，避免“文件被占用”
+AppMutex=PPTMate_SingleInstance
+CloseApplications=force
+RestartApplications=no
 
 [Tasks]
 Name: "desktopicon"; Description: "创建桌面快捷方式"; GroupDescription: "附加任务："
@@ -41,3 +45,22 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExe}"; Tasks: deskto
 
 [Run]
 Filename: "{app}\{#MyAppExe}"; Description: "立即运行 {#MyAppName}"; Flags: nowait postinstall skipifsilent
+
+; 卸载开始时先强杀仍在跑的进程（含子进程），否则会删不掉自身导致残留
+[UninstallRun]
+Filename: "{sys}\taskkill.exe"; Parameters: "/F /T /IM {#MyAppExe}"; Flags: runhidden; RunOnceId: "KillPptApp"
+
+[Code]
+// 安装前兜底：Restart Manager 万一没关掉托盘进程，再用 taskkill 强杀一次
+procedure KillRunning;
+var rc: Integer;
+begin
+  Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /T /IM {#MyAppExe}', '',
+       SW_HIDE, ewWaitUntilTerminated, rc);
+end;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+begin
+  KillRunning;
+  Result := '';
+end;
