@@ -1,0 +1,216 @@
+{
+  "v": 1,
+  "note": "手工语义层（开发时撰写）。学术报告模板=深海军蓝+低饱和金的严谨学术风。字段 id = shape_id，与 catalog.json 一致。英文小标/编号为装饰，保持原风格。",
+  "pages": {
+    "1": {
+      "purpose": "封面：研究报告标题页，含中英文标题、汇报人/导师、单位、场合与日期",
+      "block_type": "cover",
+      "fields": {
+        "4": {"role": "eyebrow", "intent": "顶部英文眉标，保持全大写英文如 RESEARCH REPORT", "style_locked": true},
+        "5": {"role": "main_title", "intent": "报告中文主标题，一行有力的学术表述，≤22字"},
+        "6": {"role": "subtitle_en", "intent": "英文标题/副标题，保持英文、首字母大写的学术写法", "style_locked": true},
+        "8": {"role": "authors", "intent": "汇报人与指导教师，保持‘汇报人：X  指导教师：Y 教授’格式"},
+        "9": {"role": "affiliation", "intent": "单位署名：学校·学院·实验室，用‘·’分隔"},
+        "10": {"role": "meta", "intent": "场合与日期，如‘学位论文答辩 / 学术报告  2026 年 6 月’"}
+      },
+      "groups": []
+    },
+    "2": {
+      "purpose": "目录页：列出报告的四个主要部分",
+      "block_type": "directory-4",
+      "fields": {
+        "3": {"role": "eyebrow", "intent": "英文眉标，保持 OUTLINE", "style_locked": true},
+        "4": {"role": "page_title", "intent": "本页标题，保持‘目录’二字"},
+        "8":  {"role": "item_no", "intent": "第1部分编号，保持两位数字 01", "style_locked": true},
+        "9":  {"role": "item_title", "intent": "第1部分标题，≤12字，概括该部分"},
+        "11": {"role": "item_no", "intent": "第2部分编号，保持 02", "style_locked": true},
+        "12": {"role": "item_title", "intent": "第2部分标题，≤12字"},
+        "14": {"role": "item_no", "intent": "第3部分编号，保持 03", "style_locked": true},
+        "15": {"role": "item_title", "intent": "第3部分标题，≤12字"},
+        "17": {"role": "item_no", "intent": "第4部分编号，保持 04", "style_locked": true},
+        "18": {"role": "item_title", "intent": "第4部分标题，≤12字"}
+      },
+      "groups": [
+        {"label": "目录项1", "fields": [8, 9]},
+        {"label": "目录项2", "fields": [11, 12]},
+        {"label": "目录项3", "fields": [14, 15]},
+        {"label": "目录项4", "fields": [17, 18]}
+      ]
+    },
+    "3": {
+      "purpose": "章节分隔页：进入第一部分",
+      "block_type": "section-divider",
+      "fields": {
+        "4": {"role": "section_no", "intent": "章节编号，保持两位数字 01", "style_locked": true},
+        "5": {"role": "section_en", "intent": "章节英文名，保持全大写如 BACKGROUND", "style_locked": true},
+        "6": {"role": "section_title", "intent": "本章节中文标题，≤6字"}
+      },
+      "groups": []
+    },
+    "4": {
+      "purpose": "正文页：研究背景与意义，一段引言加三个要点",
+      "block_type": "long-body",
+      "fields": {
+        "3": {"role": "eyebrow", "intent": "页眉小标，保持‘01 / BACKGROUND’英文风格", "style_locked": true},
+        "4": {"role": "page_title", "intent": "本页标题，≤14字"},
+        "8": {"role": "body", "intent": "引言段：交代领域、核心问题与研究动机，2-3句，≤180字"},
+        "10": {"role": "point_label", "intent": "要点1小标题，≤6字"},
+        "11": {"role": "point_desc", "intent": "要点1说明，一句话，与其他要点同构、字数相近，≤40字"},
+        "13": {"role": "point_label", "intent": "要点2小标题，≤6字"},
+        "14": {"role": "point_desc", "intent": "要点2说明，与其他要点同构，≤40字"},
+        "16": {"role": "point_label", "intent": "要点3小标题，≤6字"},
+        "17": {"role": "point_desc", "intent": "要点3说明，与其他要点同构，≤40字"}
+      },
+      "groups": [
+        {"label": "要点1", "fields": [10, 11]},
+        {"label": "要点2", "fields": [13, 14]},
+        {"label": "要点3", "fields": [16, 17]}
+      ]
+    },
+    "5": {
+      "purpose": "两栏对照页：国内外研究现状",
+      "block_type": "two-column",
+      "fields": {
+        "3": {"role": "eyebrow", "intent": "页眉小标，保持‘01 / RELATED WORK’风格", "style_locked": true},
+        "4": {"role": "page_title", "intent": "本页标题，≤14字"},
+        "10": {"role": "col_head", "intent": "左栏小标题，≤10字"},
+        "11": {"role": "col_body", "intent": "左栏正文，与右栏并列同构、字数相近、句式一致，≤160字"},
+        "14": {"role": "col_head", "intent": "右栏小标题，≤10字"},
+        "15": {"role": "col_body", "intent": "右栏正文，与左栏并列同构，≤160字"}
+      },
+      "groups": [
+        {"label": "左栏", "fields": [10, 11]},
+        {"label": "右栏", "fields": [14, 15]}
+      ]
+    },
+    "6": {
+      "purpose": "章节分隔页：进入第二部分",
+      "block_type": "section-divider",
+      "fields": {
+        "4": {"role": "section_no", "intent": "章节编号，保持 02", "style_locked": true},
+        "5": {"role": "section_en", "intent": "章节英文名，保持全大写如 METHOD", "style_locked": true},
+        "6": {"role": "section_title", "intent": "本章节中文标题，≤6字"}
+      },
+      "groups": []
+    },
+    "7": {
+      "purpose": "图文页：研究方法，左侧正文+右侧框架图（配图占位导出时删，仅保留图注）",
+      "block_type": "image-caption",
+      "fields": {
+        "3": {"role": "eyebrow", "intent": "页眉小标，保持‘02 / METHOD’风格", "style_locked": true},
+        "4": {"role": "page_title", "intent": "本页标题，≤16字"},
+        "8": {"role": "body", "intent": "方法正文：核心思路、关键模块及其协同，先整体后创新点，≤220字"},
+        "11": {"role": "figure_caption", "intent": "配图图注，保持‘图 N：…’格式，≤24字"}
+      },
+      "groups": []
+    },
+    "8": {
+      "purpose": "章节分隔页：进入第三部分",
+      "block_type": "section-divider",
+      "fields": {
+        "4": {"role": "section_no", "intent": "章节编号，保持 03", "style_locked": true},
+        "5": {"role": "section_en", "intent": "章节英文名，保持全大写如 EXPERIMENTS", "style_locked": true},
+        "6": {"role": "section_title", "intent": "本章节中文标题，≤6字"}
+      },
+      "groups": []
+    },
+    "9": {
+      "purpose": "关键指标页：三张数据卡片 + 一句结论",
+      "block_type": "metrics",
+      "fields": {
+        "3": {"role": "eyebrow", "intent": "页眉小标，保持‘03 / RESULTS’风格", "style_locked": true},
+        "4": {"role": "page_title", "intent": "本页标题，≤14字"},
+        "10": {"role": "metric_value", "intent": "指标1数值，简短如 +12.3% / 0.92，≤6字"},
+        "11": {"role": "metric_label", "intent": "指标1名称，≤8字"},
+        "14": {"role": "metric_value", "intent": "指标2数值，与其他卡同构，≤6字"},
+        "15": {"role": "metric_label", "intent": "指标2名称，≤8字"},
+        "18": {"role": "metric_value", "intent": "指标3数值，与其他卡同构，≤6字"},
+        "19": {"role": "metric_label", "intent": "指标3名称，≤8字"},
+        "20": {"role": "takeaway", "intent": "一句话总结关键发现，≤80字"}
+      },
+      "groups": [
+        {"label": "指标卡1", "fields": [10, 11]},
+        {"label": "指标卡2", "fields": [14, 15]},
+        {"label": "指标卡3", "fields": [18, 19]}
+      ]
+    },
+    "10": {
+      "purpose": "结果可视化页：大图占位 + 图注 + 解读（配图占位导出时删）",
+      "block_type": "image-caption",
+      "fields": {
+        "3": {"role": "eyebrow", "intent": "页眉小标，保持‘03 / RESULTS’风格", "style_locked": true},
+        "4": {"role": "page_title", "intent": "本页标题，≤14字"},
+        "10": {"role": "figure_caption", "intent": "图注，保持‘图 N：…’格式，≤30字"},
+        "11": {"role": "body", "intent": "对图表的简要解读：关键趋势、最优结果及原因，≤60字"}
+      },
+      "groups": []
+    },
+    "11": {
+      "purpose": "讨论页：一段讨论 + 优势/局限两点",
+      "block_type": "long-body",
+      "fields": {
+        "3": {"role": "eyebrow", "intent": "页眉小标，保持‘03 / DISCUSSION’风格", "style_locked": true},
+        "4": {"role": "page_title", "intent": "本页标题，≤10字"},
+        "8": {"role": "body", "intent": "讨论正文：方法为何有效、适用条件、局限与启示，≤180字"},
+        "10": {"role": "point_label", "intent": "要点1小标题（如‘优势’），≤6字"},
+        "11": {"role": "point_desc", "intent": "要点1说明，与要点2同构，≤44字"},
+        "13": {"role": "point_label", "intent": "要点2小标题（如‘局限’），≤6字"},
+        "14": {"role": "point_desc", "intent": "要点2说明，与要点1同构，≤44字"}
+      },
+      "groups": [
+        {"label": "要点1", "fields": [10, 11]},
+        {"label": "要点2", "fields": [13, 14]}
+      ]
+    },
+    "12": {
+      "purpose": "章节分隔页：进入第四部分",
+      "block_type": "section-divider",
+      "fields": {
+        "4": {"role": "section_no", "intent": "章节编号，保持 04", "style_locked": true},
+        "5": {"role": "section_en", "intent": "章节英文名，保持全大写如 CONCLUSION", "style_locked": true},
+        "6": {"role": "section_title", "intent": "本章节中文标题，≤6字"}
+      },
+      "groups": []
+    },
+    "13": {
+      "purpose": "结论页：三条核心结论 + 未来工作",
+      "block_type": "long-body",
+      "fields": {
+        "3": {"role": "eyebrow", "intent": "页眉小标，保持‘04 / CONCLUSION’风格", "style_locked": true},
+        "4": {"role": "page_title", "intent": "本页标题，≤14字"},
+        "8":  {"role": "concl_no", "intent": "结论1编号，保持 01", "style_locked": true},
+        "9":  {"role": "concl_item", "intent": "第1条核心结论/贡献，与其他条同构，≤40字"},
+        "10": {"role": "concl_no", "intent": "结论2编号，保持 02", "style_locked": true},
+        "11": {"role": "concl_item", "intent": "第2条核心结论/贡献，≤40字"},
+        "12": {"role": "concl_no", "intent": "结论3编号，保持 03", "style_locked": true},
+        "13": {"role": "concl_item", "intent": "第3条核心结论/贡献，≤40字"},
+        "15": {"role": "future_label", "intent": "小标题，保持‘未来工作’", "style_locked": true},
+        "16": {"role": "future_body", "intent": "未来工作展望，1-2句，≤70字"}
+      },
+      "groups": [
+        {"label": "结论1", "fields": [8, 9]},
+        {"label": "结论2", "fields": [10, 11]},
+        {"label": "结论3", "fields": [12, 13]}
+      ]
+    },
+    "14": {
+      "purpose": "参考文献页：编号列表",
+      "block_type": "long-body",
+      "fields": {
+        "3": {"role": "eyebrow", "intent": "英文眉标，保持 REFERENCES", "style_locked": true},
+        "4": {"role": "page_title", "intent": "本页标题，保持‘参考文献’"},
+        "8": {"role": "reference_list", "intent": "参考文献列表，每条一行、以[编号]开头，保持学术引用格式，5-8条"}
+      },
+      "groups": []
+    },
+    "15": {
+      "purpose": "致谢/结尾页",
+      "block_type": "closing",
+      "fields": {
+        "4": {"role": "eyebrow", "intent": "英文眉标，保持 THANK YOU", "style_locked": true},
+        "5": {"role": "closing_title", "intent": "结尾标题，如‘致谢’，≤6字"},
+        "6": {"role": "closing_subtitle", "intent": "结尾致谢语，一句话，≤30字"}
+      }
+    }
+  }
+}

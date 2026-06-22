@@ -1,0 +1,12 @@
+# 配置范例。复制为同目录 settings.yaml 并填入真实 API Key。
+# settings.yaml 已被 .gitignore 忽略、不会上传到仓库。
+#
+# 用途：打包“带 key 版”时，首启 bootstrap 会把本目录的 settings.yaml 作为
+# 种子复制到用户的 data-external/config/，实现开箱即用。不需要内置 key 时，
+# 用 `python packaging/build.py --no-key` 打包即可（首启让用户自己在「设置」里填）。
+active_provider: deepseek
+providers:
+  deepseek:
+    api_key: sk-在此填入你的-DeepSeek-API-Key
+    model: deepseek-v4-pro          # 规划(选模板+大纲)用：推理模型
+    write_model: deepseek-v4-flash  # 填字段用：非推理快模型，不易截断

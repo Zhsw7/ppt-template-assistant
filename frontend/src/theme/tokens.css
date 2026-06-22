@@ -1,0 +1,206 @@
+/* ───────────────────────────────────────────────────────────
+   主题 token：组件只认 --app-* 与 --el-*，切换 html[data-theme]
+   即整体换肤。深色主题(console/tech)配合 html.dark。
+   选择器用 html[data-theme="x"] 以压过 element-plus 暗色 css-vars。
+   ─────────────────────────────────────────────────────────── */
+
+:root,
+html[data-theme="calm"] {
+  --app-bg: #f6f7f9;
+  --app-surface: #ffffff;
+  --app-surface-2: #f1f3f5;
+  --app-border: #e5e7eb;
+  --app-text: #1f2329;
+  --app-text-dim: #6b7280;
+  --app-accent: #5b5bd6;
+  --app-accent-weak: #eeeefb;
+  --app-radius: 10px;
+  --app-shadow: 0 1px 2px rgba(16,24,40,.06), 0 4px 12px rgba(16,24,40,.06);
+  --app-shadow-hover: 0 8px 24px rgba(16,24,40,.12);
+  --app-font: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --app-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --app-grid: none;
+  --app-rail: #ffffff;
+
+  --el-color-primary: #5b5bd6;
+  --el-color-primary-light-3: #8c8ce2;
+  --el-color-primary-light-5: #adadea;
+  --el-color-primary-light-7: #cdcdf3;
+  --el-color-primary-light-8: #dedef7;
+  --el-color-primary-light-9: #eeeefb;
+  --el-color-primary-dark-2: #4848ab;
+  --el-bg-color: #ffffff;
+  --el-bg-color-page: #f6f7f9;
+  --el-bg-color-overlay: #ffffff;
+  --el-fill-color: #f1f3f5;
+  --el-fill-color-light: #f5f6f8;
+  --el-fill-color-lighter: #fafbfc;
+  --el-fill-color-blank: #ffffff;
+  --el-border-color: #e5e7eb;
+  --el-border-color-light: #ebedf0;
+  --el-border-color-lighter: #f0f2f4;
+  --el-border-color-extra-light: #f5f6f8;
+  --el-text-color-primary: #1f2329;
+  --el-text-color-regular: #2c3038;
+  --el-text-color-secondary: #6b7280;
+  --el-text-color-placeholder: #9aa1ac;
+  --el-border-radius-base: 8px;
+}
+
+/* ── 明亮创意卡片（Gamma/Canva）── */
+html[data-theme="creative"] {
+  --app-bg: #faf7ff;
+  --app-surface: #ffffff;
+  --app-surface-2: #f4eefe;
+  --app-border: #ece5f6;
+  --app-text: #2a2440;
+  --app-text-dim: #7c7596;
+  --app-accent: #7c3aed;
+  --app-accent-weak: #f0e7ff;
+  --app-radius: 18px;
+  --app-shadow: 0 6px 22px rgba(124,58,237,.10);
+  --app-shadow-hover: 0 14px 36px rgba(124,58,237,.20);
+  --app-font: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --app-grid: none;
+  --app-rail: #ffffff;
+
+  --el-color-primary: #7c3aed;
+  --el-color-primary-light-3: #a274f2;
+  --el-color-primary-light-5: #bd9cf6;
+  --el-color-primary-light-7: #d8c4fa;
+  --el-color-primary-light-8: #e6d8fc;
+  --el-color-primary-light-9: #f3ecfe;
+  --el-color-primary-dark-2: #6325c0;
+  --el-bg-color: #ffffff;
+  --el-bg-color-page: #faf7ff;
+  --el-bg-color-overlay: #ffffff;
+  --el-fill-color: #f4eefe;
+  --el-fill-color-light: #f8f3ff;
+  --el-fill-color-lighter: #fcfaff;
+  --el-fill-color-blank: #ffffff;
+  --el-border-color: #ece5f6;
+  --el-border-color-light: #f1ebfa;
+  --el-border-color-lighter: #f6f1fc;
+  --el-border-color-extra-light: #faf7ff;
+  --el-text-color-primary: #2a2440;
+  --el-text-color-regular: #3a3356;
+  --el-text-color-secondary: #7c7596;
+  --el-text-color-placeholder: #a89fc0;
+  --el-border-radius-base: 14px;
+}
+
+/* ── 深色专业控制台（玻璃拟态）── */
+html[data-theme="console"] {
+  --app-bg: #0f1216;
+  --app-surface: #171b21;
+  --app-surface-2: #1d222a;
+  --app-border: #2a313b;
+  --app-text: #e6e9ee;
+  --app-text-dim: #9aa3af;
+  --app-accent: #22d3a8;
+  --app-accent-weak: rgba(34,211,168,.14);
+  --app-radius: 12px;
+  --app-shadow: 0 8px 30px rgba(0,0,0,.40);
+  --app-shadow-hover: 0 12px 40px rgba(0,0,0,.55);
+  --app-font: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --app-glass: blur(10px);
+  --app-grid: none;
+  --app-rail: #13171c;
+
+  --el-color-primary: #22d3a8;
+  --el-color-primary-light-3: #43dcb6;
+  --el-color-primary-light-5: #66e3c6;
+  --el-color-primary-light-7: #1c5749;
+  --el-color-primary-light-8: #163f37;
+  --el-color-primary-light-9: #112c27;
+  --el-color-primary-dark-2: #16b691;
+  --el-bg-color: #171b21;
+  --el-bg-color-page: #0f1216;
+  --el-bg-color-overlay: #1b212a;
+  --el-fill-color: #1d222a;
+  --el-fill-color-light: #20262f;
+  --el-fill-color-lighter: #161b22;
+  --el-fill-color-blank: #171b21;
+  --el-border-color: #2a313b;
+  --el-border-color-light: #252b34;
+  --el-border-color-lighter: #20262e;
+  --el-border-color-extra-light: #1b2027;
+  --el-text-color-primary: #e6e9ee;
+  --el-text-color-regular: #cdd3da;
+  --el-text-color-secondary: #9aa3af;
+  --el-text-color-placeholder: #6b7480;
+  --el-border-radius-base: 10px;
+}
+
+/* ── 黑灰科技风（明日方舟，棱角+网格）── */
+html[data-theme="tech"] {
+  --app-bg: #121316;
+  --app-surface: #1a1c20;
+  --app-surface-2: #202329;
+  --app-border: #2c2f36;
+  --app-text: #e8eaed;
+  --app-text-dim: #8b9099;
+  --app-accent: #ffcc33;
+  --app-accent-weak: rgba(255,204,51,.14);
+  --app-radius: 2px;
+  --app-shadow: 0 2px 0 rgba(0,0,0,.5);
+  --app-shadow-hover: 0 0 0 1px var(--app-accent);
+  --app-font: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --app-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --app-grid:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px) 0 0 / 28px 28px;
+  --app-rail: #16181c;
+
+  --el-color-primary: #ffcc33;
+  --el-color-primary-light-3: #ffd75c;
+  --el-color-primary-light-5: #ffe385;
+  --el-color-primary-light-7: #5c4f22;
+  --el-color-primary-light-8: #41391b;
+  --el-color-primary-light-9: #2c2713;
+  --el-color-primary-dark-2: #e0b015;
+  --el-bg-color: #1a1c20;
+  --el-bg-color-page: #121316;
+  --el-bg-color-overlay: #202329;
+  --el-fill-color: #202329;
+  --el-fill-color-light: #23262d;
+  --el-fill-color-lighter: #17191d;
+  --el-fill-color-blank: #1a1c20;
+  --el-border-color: #2c2f36;
+  --el-border-color-light: #282b31;
+  --el-border-color-lighter: #232529;
+  --el-border-color-extra-light: #1d1f24;
+  --el-text-color-primary: #e8eaed;
+  --el-text-color-regular: #cfd3d8;
+  --el-text-color-secondary: #8b9099;
+  --el-text-color-placeholder: #5f656e;
+  --el-border-radius-base: 2px;
+  /* 科技风按钮主色用深字更清晰 */
+  --el-color-primary-dark-2: #e0b015;
+}
+
+/* ── 主题特例增强 ─────────────────────────────────────────── */
+
+/* 创意风：主按钮渐变 */
+html[data-theme="creative"] .el-button--primary {
+  background-image: linear-gradient(135deg, #8b5cf6, #7c3aed);
+  border: none;
+}
+
+/* 控制台：卡片玻璃质感（在用 .glass 的容器上生效） */
+html[data-theme="console"] .glass {
+  background: rgba(255,255,255,.04);
+  backdrop-filter: var(--app-glass);
+  -webkit-backdrop-filter: var(--app-glass);
+}
+
+/* 科技风：英文/编号小字用等宽，主按钮黑字 */
+html[data-theme="tech"] .mono,
+html[data-theme="tech"] .el-tag {
+  font-family: var(--app-mono);
+  letter-spacing: .5px;
+}
+html[data-theme="tech"] .el-button--primary {
+  color: #1a1c20;
+  font-weight: 700;
+}

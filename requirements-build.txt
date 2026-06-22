@@ -1,0 +1,4 @@
+# 仅打包时需要，与运行时 backend/requirements.txt 分开，避免污染分发依赖
+pyinstaller>=6.20
+pystray>=0.19
+pillow>=10

@@ -1,0 +1,226 @@
+{
+  "v": 1,
+  "note": "手工语义层。通用商务模板=浅色青绿风，适配任意主题的汇报/分享。字段 id = shape_id。英文眉标/编号/STEP 标签为装饰，保持原风格。",
+  "pages": {
+    "1": {
+      "purpose": "封面：演示主题标题页，含中英文标题、汇报人/团队、组织与日期",
+      "block_type": "cover",
+      "fields": {
+        "4": {"role": "eyebrow", "intent": "顶部英文眉标，保持全大写如 PRESENTATION", "style_locked": true},
+        "5": {"role": "main_title", "intent": "演示主标题，一行有力概括主题，≤22字"},
+        "6": {"role": "subtitle", "intent": "副标题：一句话点明本次汇报的主题或目的"},
+        "8": {"role": "presenter", "intent": "汇报人与部门/团队，保持‘汇报人：X  部门/团队：Y’格式"},
+        "9": {"role": "org", "intent": "公司/组织名称"},
+        "10": {"role": "date", "intent": "汇报日期，如‘2026 年 6 月’"}
+      },
+      "groups": []
+    },
+    "2": {
+      "purpose": "目录页：列出汇报的四个主要部分",
+      "block_type": "directory-4",
+      "fields": {
+        "3": {"role": "eyebrow", "intent": "英文眉标，保持 AGENDA", "style_locked": true},
+        "4": {"role": "page_title", "intent": "本页标题，保持‘目录’"},
+        "8":  {"role": "item_no", "intent": "第1部分编号，保持 01", "style_locked": true},
+        "9":  {"role": "item_title", "intent": "第1部分标题，≤12字"},
+        "11": {"role": "item_no", "intent": "第2部分编号，保持 02", "style_locked": true},
+        "12": {"role": "item_title", "intent": "第2部分标题，≤12字"},
+        "14": {"role": "item_no", "intent": "第3部分编号，保持 03", "style_locked": true},
+        "15": {"role": "item_title", "intent": "第3部分标题，≤12字"},
+        "17": {"role": "item_no", "intent": "第4部分编号，保持 04", "style_locked": true},
+        "18": {"role": "item_title", "intent": "第4部分标题，≤12字"}
+      },
+      "groups": [
+        {"label": "目录项1", "fields": [8, 9]},
+        {"label": "目录项2", "fields": [11, 12]},
+        {"label": "目录项3", "fields": [14, 15]},
+        {"label": "目录项4", "fields": [17, 18]}
+      ]
+    },
+    "3": {
+      "purpose": "章节分隔页：进入第一部分",
+      "block_type": "section-divider",
+      "fields": {
+        "4": {"role": "section_no", "intent": "章节编号，保持 01", "style_locked": true},
+        "5": {"role": "section_en", "intent": "章节英文名，保持全大写如 OVERVIEW", "style_locked": true},
+        "6": {"role": "section_title", "intent": "本章节中文标题，≤6字"}
+      },
+      "groups": []
+    },
+    "4": {
+      "purpose": "概述页：背景与目标，一段引言加三个要点",
+      "block_type": "long-body",
+      "fields": {
+        "3": {"role": "eyebrow", "intent": "页眉小标，保持‘01 / OVERVIEW’风格", "style_locked": true},
+        "4": {"role": "page_title", "intent": "本页标题，≤12字"},
+        "8": {"role": "body", "intent": "引言段：交代背景、问题或目标，2-3句，≤160字"},
+        "10": {"role": "point_label", "intent": "要点1小标题，≤4字"},
+        "11": {"role": "point_desc", "intent": "要点1说明，与其他要点同构，≤40字"},
+        "13": {"role": "point_label", "intent": "要点2小标题，≤4字"},
+        "14": {"role": "point_desc", "intent": "要点2说明，与其他要点同构，≤40字"},
+        "16": {"role": "point_label", "intent": "要点3小标题，≤4字"},
+        "17": {"role": "point_desc", "intent": "要点3说明，与其他要点同构，≤40字"}
+      },
+      "groups": [
+        {"label": "要点1", "fields": [10, 11]},
+        {"label": "要点2", "fields": [13, 14]},
+        {"label": "要点3", "fields": [16, 17]}
+      ]
+    },
+    "5": {
+      "purpose": "三栏要点网格：并列展示三个核心要点",
+      "block_type": "feature-grid-3",
+      "fields": {
+        "3": {"role": "eyebrow", "intent": "页眉小标，保持‘01 / KEY POINTS’风格", "style_locked": true},
+        "4": {"role": "page_title", "intent": "本页标题，≤10字"},
+        "10": {"role": "card_no", "intent": "卡片1编号，保持 01", "style_locked": true},
+        "11": {"role": "card_title", "intent": "卡片1标题，≤8字"},
+        "12": {"role": "card_desc", "intent": "卡片1说明，与其他卡同构、字数相近，≤44字"},
+        "15": {"role": "card_no", "intent": "卡片2编号，保持 02", "style_locked": true},
+        "16": {"role": "card_title", "intent": "卡片2标题，≤8字"},
+        "17": {"role": "card_desc", "intent": "卡片2说明，与其他卡同构，≤44字"},
+        "20": {"role": "card_no", "intent": "卡片3编号，保持 03", "style_locked": true},
+        "21": {"role": "card_title", "intent": "卡片3标题，≤8字"},
+        "22": {"role": "card_desc", "intent": "卡片3说明，与其他卡同构，≤44字"}
+      },
+      "groups": [
+        {"label": "要点卡1", "fields": [11, 12]},
+        {"label": "要点卡2", "fields": [16, 17]},
+        {"label": "要点卡3", "fields": [21, 22]}
+      ]
+    },
+    "6": {
+      "purpose": "章节分隔页：进入第二部分",
+      "block_type": "section-divider",
+      "fields": {
+        "4": {"role": "section_no", "intent": "章节编号，保持 02", "style_locked": true},
+        "5": {"role": "section_en", "intent": "章节英文名，保持全大写如 CONTENT", "style_locked": true},
+        "6": {"role": "section_title", "intent": "本章节中文标题，≤6字"}
+      },
+      "groups": []
+    },
+    "7": {
+      "purpose": "两栏内容页：并列展开两方面内容",
+      "block_type": "two-column",
+      "fields": {
+        "3": {"role": "eyebrow", "intent": "页眉小标，保持‘02 / CONTENT’风格", "style_locked": true},
+        "4": {"role": "page_title", "intent": "本页标题，≤10字"},
+        "10": {"role": "col_head", "intent": "左栏小标题，≤10字"},
+        "11": {"role": "col_body", "intent": "左栏正文，与右栏并列同构，≤160字"},
+        "14": {"role": "col_head", "intent": "右栏小标题，≤10字"},
+        "15": {"role": "col_body", "intent": "右栏正文，与左栏并列同构，≤160字"}
+      },
+      "groups": [
+        {"label": "左栏", "fields": [10, 11]},
+        {"label": "右栏", "fields": [14, 15]}
+      ]
+    },
+    "8": {
+      "purpose": "四步流程页：横向展示实施步骤",
+      "block_type": "process-4",
+      "fields": {
+        "3": {"role": "eyebrow", "intent": "页眉小标，保持‘02 / PROCESS’风格", "style_locked": true},
+        "4": {"role": "page_title", "intent": "本页标题，≤10字"},
+        "10": {"role": "step_label", "intent": "步骤1标签，保持 STEP 1", "style_locked": true},
+        "11": {"role": "step_title", "intent": "步骤1标题，≤6字"},
+        "12": {"role": "step_desc", "intent": "步骤1说明，与其他步同构，≤24字"},
+        "15": {"role": "step_label", "intent": "步骤2标签，保持 STEP 2", "style_locked": true},
+        "16": {"role": "step_title", "intent": "步骤2标题，≤6字"},
+        "17": {"role": "step_desc", "intent": "步骤2说明，与其他步同构，≤24字"},
+        "20": {"role": "step_label", "intent": "步骤3标签，保持 STEP 3", "style_locked": true},
+        "21": {"role": "step_title", "intent": "步骤3标题，≤6字"},
+        "22": {"role": "step_desc", "intent": "步骤3说明，与其他步同构，≤24字"},
+        "25": {"role": "step_label", "intent": "步骤4标签，保持 STEP 4", "style_locked": true},
+        "26": {"role": "step_title", "intent": "步骤4标题，≤6字"},
+        "27": {"role": "step_desc", "intent": "步骤4说明，与其他步同构，≤24字"}
+      },
+      "groups": [
+        {"label": "步骤1", "fields": [11, 12]},
+        {"label": "步骤2", "fields": [16, 17]},
+        {"label": "步骤3", "fields": [21, 22]},
+        {"label": "步骤4", "fields": [26, 27]}
+      ]
+    },
+    "9": {
+      "purpose": "章节分隔页：进入第三部分",
+      "block_type": "section-divider",
+      "fields": {
+        "4": {"role": "section_no", "intent": "章节编号，保持 03", "style_locked": true},
+        "5": {"role": "section_en", "intent": "章节英文名，保持全大写如 RESULTS", "style_locked": true},
+        "6": {"role": "section_title", "intent": "本章节中文标题，≤6字"}
+      },
+      "groups": []
+    },
+    "10": {
+      "purpose": "关键数据页：三张数据卡片 + 一句总结",
+      "block_type": "metrics",
+      "fields": {
+        "3": {"role": "eyebrow", "intent": "页眉小标，保持‘03 / RESULTS’风格", "style_locked": true},
+        "4": {"role": "page_title", "intent": "本页标题，≤12字"},
+        "10": {"role": "metric_value", "intent": "指标1数值，简短如 128% / 4.8M，≤6字"},
+        "11": {"role": "metric_label", "intent": "指标1名称，≤8字"},
+        "14": {"role": "metric_value", "intent": "指标2数值，与其他卡同构，≤6字"},
+        "15": {"role": "metric_label", "intent": "指标2名称，≤8字"},
+        "18": {"role": "metric_value", "intent": "指标3数值，与其他卡同构，≤6字"},
+        "19": {"role": "metric_label", "intent": "指标3名称，≤8字"},
+        "20": {"role": "takeaway", "intent": "一句话总结这些数据说明了什么，≤80字"}
+      },
+      "groups": [
+        {"label": "数据卡1", "fields": [10, 11]},
+        {"label": "数据卡2", "fields": [14, 15]},
+        {"label": "数据卡3", "fields": [18, 19]}
+      ]
+    },
+    "11": {
+      "purpose": "图文展示页：左文右图（配图占位导出时删，保留图说）",
+      "block_type": "image-caption",
+      "fields": {
+        "3": {"role": "eyebrow", "intent": "页眉小标，保持‘03 / SHOWCASE’风格", "style_locked": true},
+        "4": {"role": "page_title", "intent": "本页标题，≤10字"},
+        "8": {"role": "body", "intent": "左侧正文：说明要点，与右图相互印证，≤200字"},
+        "11": {"role": "figure_caption", "intent": "图片说明，简述图片内容，≤24字"}
+      },
+      "groups": []
+    },
+    "12": {
+      "purpose": "金句页：突出一句核心观点/结论",
+      "block_type": "quote",
+      "fields": {
+        "4": {"role": "quote_mark", "intent": "装饰引号，保持原样不要改", "style_locked": true},
+        "5": {"role": "quote_text", "intent": "最想让听众记住的一句话：核心观点/口号/结论，≤40字"},
+        "6": {"role": "attribution", "intent": "出处/说明，保持‘—— X’格式，≤20字"}
+      },
+      "groups": []
+    },
+    "13": {
+      "purpose": "总结页：三条关键结论 + 下一步",
+      "block_type": "long-body",
+      "fields": {
+        "3": {"role": "eyebrow", "intent": "页眉小标，保持‘04 / SUMMARY’风格", "style_locked": true},
+        "4": {"role": "page_title", "intent": "本页标题，≤12字"},
+        "8":  {"role": "item_no", "intent": "结论1编号，保持 01", "style_locked": true},
+        "9":  {"role": "summary_item", "intent": "第1条关键结论，与其他条同构，≤40字"},
+        "10": {"role": "item_no", "intent": "结论2编号，保持 02", "style_locked": true},
+        "11": {"role": "summary_item", "intent": "第2条关键结论，≤40字"},
+        "12": {"role": "item_no", "intent": "结论3编号，保持 03", "style_locked": true},
+        "13": {"role": "summary_item", "intent": "第3条关键结论，≤40字"},
+        "15": {"role": "next_label", "intent": "小标题，保持‘下一步’", "style_locked": true},
+        "16": {"role": "next_body", "intent": "后续行动计划/时间节点/所需支持，1-2句，≤70字"}
+      },
+      "groups": [
+        {"label": "结论1", "fields": [8, 9]},
+        {"label": "结论2", "fields": [10, 11]},
+        {"label": "结论3", "fields": [12, 13]}
+      ]
+    },
+    "14": {
+      "purpose": "致谢/结尾页",
+      "block_type": "closing",
+      "fields": {
+        "4": {"role": "eyebrow", "intent": "英文眉标，保持 THANK YOU", "style_locked": true},
+        "5": {"role": "closing_title", "intent": "结尾标题，如‘感谢观看’，≤6字"},
+        "6": {"role": "closing_subtitle", "intent": "结尾语，一句话，≤24字"}
+      }
+    }
+  }
+}

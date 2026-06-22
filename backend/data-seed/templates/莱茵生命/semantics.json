@@ -1,0 +1,172 @@
+{
+  "v": 1,
+  "note": "手工语义层（开发时看缩略图撰写）。build_catalog 不会覆盖它；get_catalog 读取时合并到 catalog 上。字段 id = shape_id，与 catalog.json 一致。莱茵生命=明日方舟黑灰科技风，大量英文/拼音装饰字保持原风格。",
+  "pages": {
+    "1": {
+      "purpose": "封面：黑灰科技风，展示整份 PPT 的主标题",
+      "block_type": "cover",
+      "fields": {
+        "5": {"role": "main_title", "intent": "PPT 主标题/演示名称，≤10字，醒目有力（中文用思源黑体即可）"}
+      },
+      "groups": []
+    },
+    "2": {
+      "purpose": "全幅大图页：一张满版背景图配一句简短说明文字",
+      "block_type": "image-caption",
+      "fields": {
+        "10": {"role": "caption", "intent": "图片说明/小标题，概括所示内容，≤8字"}
+      },
+      "groups": []
+    },
+    "3": {
+      "purpose": "带图介绍页：左侧一张三维透视大图，右侧一段图片介绍说明",
+      "block_type": "image-caption",
+      "fields": {
+        "21": {"role": "body", "intent": "右侧图片的介绍说明文字，2-4句，≤120字，紧扣左图内容"}
+      },
+      "groups": []
+    },
+    "4": {
+      "purpose": "章节分隔/大标题页：网格背景上居中的黑底大字方块，开启一个新章节或板块",
+      "block_type": "section-divider",
+      "fields": {
+        "16": {"role": "section_title", "intent": "本章节/板块大标题，≤4字，简短有力（替换原 HELLO WORLD）"},
+        "17": {"role": "en_subtitle", "intent": "标题下方的英文/拼音装饰小字，保持全大写英文风格", "style_locked": true}
+      },
+      "groups": []
+    },
+    "5": {
+      "purpose": "档案/人物介绍卡：介绍一个人物/对象/条目，含名称、身份与编号",
+      "block_type": "profile-card",
+      "fields": {
+        "7": {"role": "section_label", "intent": "左上角板块标签，保持简短小写英文如 section 样式", "style_locked": true},
+        "16": {"role": "section_title", "intent": "板块大标题，≤4字（替换原 HELLO WORLD）"},
+        "17": {"role": "en_subtitle", "intent": "大标题下英文/拼音装饰小字，保持全大写英文风格", "style_locked": true},
+        "23": {"role": "profile_role", "intent": "被介绍对象的身份/职务/类别，≤10字"},
+        "18": {"role": "profile_name", "intent": "被介绍对象的名称/姓名，≤10字"},
+        "24": {"role": "profile_uid", "intent": "编号/UID/代号，保持短代号样式如 UID-XXXX", "style_locked": true}
+      },
+      "groups": []
+    },
+    "6": {
+      "purpose": "带图详情页：板块标题配一张带说明的大图",
+      "block_type": "image-caption",
+      "fields": {
+        "7": {"role": "section_label", "intent": "左上角板块标签，保持简短小写英文如 section 样式", "style_locked": true},
+        "16": {"role": "section_title", "intent": "板块大标题，≤4字（替换原 HELLO WORLD）"},
+        "17": {"role": "en_subtitle", "intent": "大标题下英文/拼音装饰小字，保持全大写英文风格", "style_locked": true},
+        "46": {"role": "caption", "intent": "压在图片上的说明/小标题，概括所示内容，≤6字"},
+        "20": {"role": "template_note", "intent": "模板作者的排版提示文字，请原样保留、不要改写", "style_locked": true},
+        "19": {"role": "template_note", "intent": "模板内部操作按钮文字，请原样保留、不要改写", "style_locked": true}
+      },
+      "groups": []
+    },
+    "7": {
+      "purpose": "目录/内容索引页：无限符号造型上挂 4 个并列条目，预告本 PPT 的 4 个部分",
+      "block_type": "directory-4",
+      "fields": {
+        "16": {"role": "part_category", "intent": "第1部分的类别标签，保持全大写英文如 DEFENDER. 样式", "style_locked": true},
+        "13": {"role": "part_title", "intent": "第1部分标题，保持“PART.1 + 名称”样式，名称用大写英文/拼音", "style_locked": true},
+        "22": {"role": "part_subtitle", "intent": "第1部分的英文/拼音装饰小字，保持全大写风格", "style_locked": true},
+        "28": {"role": "part_category", "intent": "第2部分的类别标签，保持全大写英文如 CASTER. 样式", "style_locked": true},
+        "26": {"role": "part_title", "intent": "第2部分标题，保持“PART.2 + 名称”样式", "style_locked": true},
+        "31": {"role": "part_subtitle", "intent": "第2部分的英文/拼音装饰小字，保持全大写风格", "style_locked": true},
+        "36": {"role": "part_category", "intent": "第3部分的类别标签，保持全大写英文如 MEDIC. 样式", "style_locked": true},
+        "40": {"role": "part_title", "intent": "第3部分标题，保持“PART.3 + 名称”样式", "style_locked": true},
+        "39": {"role": "part_subtitle", "intent": "第3部分的英文/拼音装饰小字，保持全大写风格", "style_locked": true},
+        "46": {"role": "part_category", "intent": "第4部分的类别标签，保持全大写英文如 SUPPORTER. 样式", "style_locked": true},
+        "50": {"role": "part_title", "intent": "第4部分标题，保持“PART.4 + 名称”样式", "style_locked": true},
+        "49": {"role": "part_subtitle", "intent": "第4部分的英文/拼音装饰小字，保持全大写风格", "style_locked": true}
+      },
+      "groups": [
+        {"label": "PART.1", "fields": [16, 13, 22]},
+        {"label": "PART.2", "fields": [28, 26, 31]},
+        {"label": "PART.3", "fields": [36, 40, 39]},
+        {"label": "PART.4", "fields": [46, 50, 49]}
+      ]
+    },
+    "8": {
+      "purpose": "通用正文页：网格背景上一个标题配一段正文论述",
+      "block_type": "long-body",
+      "fields": {
+        "5": {"role": "page_title", "intent": "本页标题，≤10字，概括本页主题"},
+        "15": {"role": "body", "intent": "本页正文，围绕标题成段论述，≤180字；可换行分点，每行简短"}
+      },
+      "groups": []
+    },
+    "9": {
+      "purpose": "图示/流程页：可自行拓展方框数量的示意版式，文字由版式自带，无固定可填字段",
+      "block_type": "diagram",
+      "fields": {},
+      "groups": []
+    },
+    "10": {
+      "purpose": "网格要点页：网格上排布若干节点方块，配一段正文说明",
+      "block_type": "long-body",
+      "fields": {
+        "15": {"role": "body", "intent": "本页正文/要点说明，围绕主题成段或分点，≤80字"}
+      },
+      "groups": []
+    },
+    "11": {
+      "purpose": "章节分隔/大标题页：网格背景上居中的白底大字方块，开启一个新章节或板块",
+      "block_type": "section-divider",
+      "fields": {
+        "16": {"role": "section_title", "intent": "本章节/板块大标题，≤4字，简短有力（替换原 HELLO WORLD）"},
+        "17": {"role": "en_subtitle", "intent": "标题下方的英文/拼音装饰小字，保持全大写英文风格", "style_locked": true}
+      },
+      "groups": []
+    },
+    "12": {
+      "purpose": "欢迎/开场页：无限符号 logo 配 WELCOME 字样，用作开场或过渡",
+      "block_type": "cover",
+      "fields": {
+        "5": {"role": "page_title", "intent": "开场标题，保持“WELCOME TO …”英文样式或简短中文欢迎语", "style_locked": true}
+      },
+      "groups": []
+    },
+    "13": {
+      "purpose": "地点/对象介绍页：大背景图配英文风格的名称与说明，介绍一个地点或对象的概况",
+      "block_type": "image-caption",
+      "fields": {
+        "28": {"role": "title_en", "intent": "对象/地点的英文主名，保持全大写英文风格", "style_locked": true},
+        "29": {"role": "title_en2", "intent": "英文副名/第二行，保持全大写英文风格", "style_locked": true},
+        "32": {"role": "subtitle_en", "intent": "英文一句话定位/说明，保持大写英文风格", "style_locked": true},
+        "3": {"role": "info_line", "intent": "概况信息行，保持“· GENERAL INFO ·”这类英文小字样式", "style_locked": true}
+      },
+      "groups": []
+    },
+    "14": {
+      "purpose": "全图小标题页：满版背景图上压一个居中的中文标题框",
+      "block_type": "image-caption",
+      "fields": {
+        "23": {"role": "page_title", "intent": "压在图上的标题，≤9字，概括本页内容"},
+        "19": {"role": "template_note", "intent": "模板内部小符号，请原样保留、不要改写", "style_locked": true},
+        "25": {"role": "template_note", "intent": "模板内部操作按钮文字，请原样保留、不要改写", "style_locked": true}
+      },
+      "groups": []
+    },
+    "15": {
+      "purpose": "通用正文页：标题配一整段较多文字，适合承载信息量大的内容",
+      "block_type": "long-body",
+      "fields": {
+        "15": {"role": "page_title", "intent": "本页标题，概括本页内容，≤24字"},
+        "16": {"role": "body", "intent": "本页正文，可分多点每点一行，≤260字；每行简短不溢出"}
+      },
+      "groups": []
+    },
+    "16": {
+      "purpose": "通用两栏页：标题配左右两栏，适合对比或并列两组内容",
+      "block_type": "two-column",
+      "fields": {
+        "15": {"role": "page_title", "intent": "本页标题，概括本页内容，≤24字"},
+        "16": {"role": "column_left", "intent": "左栏内容，与右栏并列同构、字数相近、句式一致，≤220字"},
+        "17": {"role": "column_right", "intent": "右栏内容，与左栏并列同构、字数相近、句式一致，≤220字"}
+      },
+      "groups": [
+        {"label": "左栏", "fields": [16]},
+        {"label": "右栏", "fields": [17]}
+      ]
+    }
+  }
+}

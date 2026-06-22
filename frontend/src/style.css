@@ -1,0 +1,10 @@
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; margin: 0; }
+body {
+  font-family: var(--app-font);
+  background: var(--app-bg);
+  color: var(--app-text);
+  transition: background .2s ease, color .2s ease;
+}
+.page-wrap { max-width: 1100px; margin: 0 auto; padding: 20px; }
+.muted { color: var(--app-text-dim); }

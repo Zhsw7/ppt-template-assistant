@@ -1,0 +1,46 @@
+# ── 用户数据 / 运行时（首启自动从 data-seed 生成，含运行时 key）──
+data-external/
+backend/.env
+*.env
+
+# ── 内置密钥种子：绝不入库（泄露风险）。本地构建“带 key 版”才需要它，
+#    格式见同目录 settings.example.yaml ──
+backend/data-seed/config/settings.yaml
+
+# ── Python ──
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.pytest_cache/
+
+# ── Node / 前端构建 ──
+node_modules/
+dist/
+.vite/
+
+# ── 打包产物（PyInstaller / Inno Setup）──
+/build/
+/output/
+packaging/app.ico
+packaging/_build*.log
+
+# ── 原始模板素材 / 实验脚本 / 旧产物（体积大、非必需，不入库）──
+/moban/
+/_probe/
+/test/
+
+# ── OS / IDE / 工具本地配置 ──
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/settings.local.json
+
+# ── 临时 ──
+*.log
+*.swp
+*.bak
+~$*

@@ -1,0 +1,162 @@
+{
+  "v": 1,
+  "note": "手工语义层（开发时看缩略图撰写）。build_catalog 不会覆盖它；get_catalog 读取时合并到 catalog 上。字段 id = shape_id，与 catalog.json 一致。",
+  "pages": {
+    "1": {
+      "purpose": "封面：展示整份 PPT 的主标题与主题方向",
+      "block_type": "cover",
+      "fields": {
+        "7": {"role": "main_title", "intent": "PPT 主标题/演示名称，≤10字，醒目有力"},
+        "8": {"role": "subtitle", "intent": "副标题：一句话点明本次演示的主题或方向"},
+        "10": {"role": "en_tagline", "intent": "英文装饰标识，保持全大写英文风格，可与主题呼应（如 ARKNIGTS DESIGN 样式）", "style_locked": true}
+      },
+      "groups": []
+    },
+    "2": {
+      "purpose": "话题总览：用3张并列卡片预告本 PPT 要讲的3个核心话题/章节",
+      "block_type": "topic-grid-3",
+      "fields": {
+        "11": {"role": "topic_label", "intent": "第1个话题的序号标签，保持“话题 1”这类简短序号样式"},
+        "12": {"role": "topic_title", "intent": "第1个话题的核心标题词，≤6字，概括该话题"},
+        "14": {"role": "topic_label", "intent": "第2个话题的序号标签，保持“话题 2”样式"},
+        "15": {"role": "topic_title", "intent": "第2个话题的核心标题词，≤6字"},
+        "16": {"role": "en_subtitle", "intent": "第2个话题的英文小标题，保持英文大写装饰风格", "style_locked": true},
+        "17": {"role": "topic_label", "intent": "第3个话题的序号标签，保持“话题 3”样式"},
+        "18": {"role": "topic_title", "intent": "第3个话题的核心标题词，≤6字"},
+        "19": {"role": "en_subtitle", "intent": "第3个话题的英文小标题，保持英文大写装饰风格", "style_locked": true}
+      },
+      "groups": [
+        {"label": "话题卡1", "fields": [11, 12]},
+        {"label": "话题卡2", "fields": [14, 15, 16]},
+        {"label": "话题卡3", "fields": [17, 18, 19]}
+      ]
+    },
+    "3": {
+      "purpose": "章节分隔页：进入第一章",
+      "block_type": "chapter-divider",
+      "fields": {
+        "6": {"role": "chapter_number", "intent": "章节编号，保持“CHAPTER 1”英文大写样式", "style_locked": true},
+        "7": {"role": "chapter_title", "intent": "本章中文标题，≤8字，概括本章主题"}
+      },
+      "groups": []
+    },
+    "4": {
+      "purpose": "正文页：承载一段完整论述（本章节内的一个小节）",
+      "block_type": "long-body",
+      "fields": {
+        "4": {"role": "page_title", "intent": "本页小节标题，如“Part 1 + 小节主题”"},
+        "10": {"role": "body", "intent": "本页正文，围绕小节标题成段论述，≤240字；可用换行分点，每行简短"},
+        "11": {"role": "section_label", "intent": "侧栏：所属话题序号标签（话题 N），与本章一致，保持简短"},
+        "12": {"role": "section_title", "intent": "侧栏：本章节标题，与章节分隔页标题一致，≤6字"}
+      },
+      "groups": []
+    },
+    "5": {
+      "purpose": "图片展示页：一张大图配简短说明（本章节内）",
+      "block_type": "image-showcase",
+      "fields": {
+        "11": {"role": "section_label", "intent": "侧栏：所属话题序号标签，与本章一致，保持简短"},
+        "12": {"role": "section_title", "intent": "侧栏：本章节标题，与章节一致，≤6字"},
+        "15": {"role": "caption", "intent": "图片说明/小标题，概括所示内容，≤6字"}
+      },
+      "groups": []
+    },
+    "6": {
+      "purpose": "正文页：承载一段论述，并配一张带说明的小图（本章节内）",
+      "block_type": "long-body",
+      "fields": {
+        "4": {"role": "page_title", "intent": "本页小节标题，如“Part 2 + 小节主题”"},
+        "10": {"role": "body", "intent": "本页正文，围绕小节标题成段论述，≤136字；可用换行分点，每行简短"},
+        "11": {"role": "section_label", "intent": "侧栏：所属话题序号标签，与本章一致，保持简短"},
+        "12": {"role": "section_title", "intent": "侧栏：本章节标题，与章节一致，≤6字"},
+        "14": {"role": "caption", "intent": "配图说明/小标题，概括所示内容，≤6字"}
+      },
+      "groups": []
+    },
+    "7": {
+      "purpose": "章节分隔页：进入第二章",
+      "block_type": "chapter-divider",
+      "fields": {
+        "6": {"role": "chapter_number", "intent": "章节编号，保持“CHAPTER 2”英文大写样式", "style_locked": true},
+        "7": {"role": "chapter_title", "intent": "本章中文标题，≤8字，概括本章主题"}
+      },
+      "groups": []
+    },
+    "8": {
+      "purpose": "正文+目标清单页：一段论述配本节学习目标（本章节内）",
+      "block_type": "body-with-points",
+      "fields": {
+        "4": {"role": "page_title", "intent": "本页小节标题，如“Part 1 + 小节主题”"},
+        "10": {"role": "body", "intent": "本页正文，围绕小节标题成段论述，≤150字；可用换行分点，每行简短"},
+        "11": {"role": "section_label", "intent": "侧栏：所属话题序号标签，与本章一致，保持简短"},
+        "18": {"role": "section_title", "intent": "侧栏：本章节标题，与章节一致，≤6字"},
+        "19": {"role": "points_label", "intent": "目标清单的标签，保持“TARGET”英文大写样式", "style_locked": true},
+        "12": {"role": "point_item", "intent": "本节学习目标第1条，以序号开头如“1. ……”，≤10字"},
+        "17": {"role": "point_item", "intent": "本节学习目标第2条，以序号开头如“2. ……”，≤10字"}
+      },
+      "groups": [
+        {"label": "目标清单", "fields": [12, 17]}
+      ]
+    },
+    "9": {
+      "purpose": "图文展示页：目标清单配一张展示卡片与说明（本章节内）",
+      "block_type": "body-with-points",
+      "fields": {
+        "11": {"role": "section_label", "intent": "侧栏：所属话题序号标签，与本章一致，保持简短"},
+        "18": {"role": "section_title", "intent": "侧栏：本章节标题，与章节一致，≤6字"},
+        "19": {"role": "points_label", "intent": "目标清单的标签，保持“TARGET”英文大写样式", "style_locked": true},
+        "12": {"role": "point_item", "intent": "本节学习目标第1条，以序号开头如“1. ……”，≤10字"},
+        "17": {"role": "point_item", "intent": "本节学习目标第2条，以序号开头如“2. ……”，≤10字"},
+        "15": {"role": "caption", "intent": "展示卡片的说明/小标题，概括所示内容，≤6字"}
+      },
+      "groups": [
+        {"label": "目标清单", "fields": [12, 17]}
+      ]
+    },
+    "10": {
+      "purpose": "图集展示页：目标清单配多张示例图（本章节内，图为版式自带，仅填侧栏与目标）",
+      "block_type": "body-with-points",
+      "fields": {
+        "11": {"role": "section_label", "intent": "侧栏：所属话题序号标签，与本章一致，保持简短"},
+        "18": {"role": "section_title", "intent": "侧栏：本章节标题，与章节一致，≤6字"},
+        "19": {"role": "points_label", "intent": "目标清单的标签，保持“TARGET”英文大写样式", "style_locked": true},
+        "12": {"role": "point_item", "intent": "本节学习目标第1条，以序号开头如“1. ……”，≤10字"},
+        "17": {"role": "point_item", "intent": "本节学习目标第2条，以序号开头如“2. ……”，≤10字"}
+      },
+      "groups": [
+        {"label": "目标清单", "fields": [12, 17]}
+      ]
+    },
+    "11": {
+      "purpose": "结尾页：致谢",
+      "block_type": "closing",
+      "fields": {
+        "8": {"role": "closing_title", "intent": "结尾致谢语，如“感谢聆听”，≤10字"},
+        "10": {"role": "en_tagline", "intent": "英文致谢标识，保持全大写英文风格（如 THANKS FOR YOUR LISTENING）", "style_locked": true}
+      },
+      "groups": []
+    },
+    "12": {
+      "purpose": "通用正文页：标题配一整段较多文字，适合承载信息量大的内容",
+      "block_type": "long-body",
+      "fields": {
+        "13": {"role": "page_title", "intent": "本页标题，概括本页内容，≤24字"},
+        "14": {"role": "body", "intent": "本页正文，可分多点每点一行，≤260字；每行简短不溢出"}
+      },
+      "groups": []
+    },
+    "13": {
+      "purpose": "通用两栏页：标题配左右两栏，适合对比或并列两组内容",
+      "block_type": "two-column",
+      "fields": {
+        "13": {"role": "page_title", "intent": "本页标题，概括本页内容，≤24字"},
+        "14": {"role": "column_left", "intent": "左栏内容，与右栏并列同构、字数相近、句式一致，≤260字"},
+        "15": {"role": "column_right", "intent": "右栏内容，与左栏并列同构、字数相近、句式一致，≤260字"}
+      },
+      "groups": [
+        {"label": "左栏", "fields": [14]},
+        {"label": "右栏", "fields": [15]}
+      ]
+    }
+  }
+}
